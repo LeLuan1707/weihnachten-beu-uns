@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Weihnachten bei uns</title>
+<meta name="claude:search" content="Weihnachtsseite einer Familie mit Wunschzetteln, Geschenken der Jahre, Rätseln für jedes Familienmitglied, einem Tresor und einem Fotobuch mit einer Seite pro Jahr. Weihnachtlich dekoriert mit Lichterkette und Schneefall. Ähnlich wie ein digitaler Adventskalender oder eine Escape-Room-Familienseite.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600&display=swap">
+<style>
+:root{--bg:#eef3ec;--card:#fff;--text:#12332a;--soft:#4b6358;--gold:#8a6414;--line:#c9d6c9;--accent:#12332a;--on-accent:#f6e3b4;--glow:rgba(217,178,95,.35);
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c241d;--card:#12332a;--text:#f3ead2;--soft:#b9c7b8;--gold:#d9b25f;--line:#27483d;--accent:#d9b25f;--on-accent:#0c241d;--glow:rgba(217,178,95,.28)}}
+:root[data-theme="dark"]{--bg:#0c241d;--card:#12332a;--text:#f3ead2;--soft:#b9c7b8;--gold:#d9b25f;--line:#27483d;--accent:#d9b25f;--on-accent:#0c241d;--glow:rgba(217,178,95,.28)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.6rem,9vw,4.8rem)}h2{font-size:2.1rem}h3{font-size:1.4rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:.25rem;overflow-x:auto;padding:.6rem 1rem;background:var(--bg);border-bottom:1px solid var(--line)}
+nav a{color:var(--soft);text-decoration:none;padding:.45rem .9rem;border-radius:2rem;white-space:nowrap;font-weight:600}
+nav a.on{background:var(--accent);color:var(--on-accent)}
+nav a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{max-width:860px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
+section{display:none}section.on{display:block}
+.hero{text-align:center;padding:2rem 0 1rem}
+.kerze{width:30px;height:110px;margin:0 auto 1.4rem;position:relative;background:linear-gradient(90deg,#e9dcb8,#f6ecd0,#e9dcb8);border-radius:4px 4px 2px 2px;box-shadow:0 0 60px 20px var(--glow)}
+.kerze::before{content:"";position:absolute;left:50%;top:-34px;width:16px;height:32px;margin-left:-8px;background:radial-gradient(ellipse at 50% 70%,#fff6c8 0,#ffc94d 45%,#f08a1c 75%,transparent 76%);border-radius:50% 50% 50% 50%/65% 65% 35% 35%;animation:flackern 2.6s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes flackern{0%,100%{transform:scale(1,1) rotate(-1deg)}30%{transform:scale(.92,1.08) rotate(2deg)}60%{transform:scale(1.05,.95) rotate(-2deg)}}
+@media (prefers-reduced-motion:reduce){.kerze::before{animation:none}}
+.zahl{display:inline-block;margin-top:1rem;padding:.5rem 1.2rem;border:1px solid var(--gold);border-radius:2rem;color:var(--gold);font-weight:600}
+.karten{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:2rem}
+.karte{display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;color:inherit;text-decoration:none}
+.karte:hover{border-color:var(--gold)}
+.karte p{margin:0;color:var(--soft)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-bottom:1rem}
+button,select,input{font:inherit;color:var(--text)}
+input,select{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;min-width:0}
+button{background:var(--accent);color:var(--on-accent);border:0;border-radius:8px;padding:.55rem 1rem;font-weight:600;cursor:pointer}
+button.leise{background:transparent;color:var(--soft);border:1px solid var(--line)}
+button:disabled{opacity:.5;cursor:default}
+.zeile{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.zeile input{flex:1 1 200px}
+ul.liste{list-style:none;margin:.6rem 0 0;padding:0}
+ul.liste li{display:flex;gap:.6rem;align-items:center;justify-content:space-between;padding:.5rem 0;border-top:1px solid var(--line)}
+.hinweis{color:var(--soft);font-size:.95rem}
+.leer{color:var(--soft);font-style:italic}
+.zeit{border-left:2px solid var(--gold);padding-left:1.2rem;margin-left:.4rem}
+.slots{display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap;margin:1rem 0 1.5rem}
+.slot{width:48px;height:60px;display:grid;place-items:center;border:2px solid var(--gold);border-radius:8px;font:700 1.8rem "Cormorant Garamond",serif;color:var(--gold)}
+.slot.ok{background:var(--gold);color:var(--on-accent)}
+.tresor{text-align:center;padding:1.5rem;border:3px solid var(--gold);border-radius:18px;margin-bottom:1.5rem;background:var(--card)}
+.tresor .tor{display:inline-block;transform-origin:left center;transition:transform 1.4s ease;font-size:3rem}
+.tresor.auf .tor{transform:perspective(500px) rotateY(-70deg)}
+.foto{aspect-ratio:4/3;display:grid;place-items:center;border:2px dashed var(--line);border-radius:12px;color:var(--soft);margin-bottom:1rem;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover}
+.buchnav{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1rem}
+#gate{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;place-items:center;text-align:center;padding:calc(1.5rem + env(safe-area-inset-top,0px)) 1.5rem calc(1.5rem + env(safe-area-inset-bottom,0px))}
+#gate[hidden]{display:none}
+#torwahl{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.5rem}
+#torwahl button{font-size:1.1rem;padding:.7rem 1.4rem}
+#gate>div{width:100%;max-width:780px;position:relative;z-index:1}
+#gate{padding-top:calc(3.5rem + env(safe-area-inset-top,0px));padding-bottom:calc(5rem + env(safe-area-inset-bottom,0px))}
+#gate>.lichter{position:absolute;top:env(safe-area-inset-top,0px);left:0;right:0;padding:0 1rem}
+#start>.lichter{margin-top:-1.1rem}
+.glanz{position:absolute;color:var(--gold);animation:glanz 3.6s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes glanz{0%,100%{opacity:.15}50%{opacity:.9}}
+@media (prefers-reduced-motion:reduce){.glanz{animation:none;opacity:.5}}
+.geschenke{position:absolute;left:0;right:0;bottom:calc(.8rem + env(safe-area-inset-bottom,0px));display:flex;justify-content:center;align-items:flex-end;gap:.6rem;pointer-events:none}
+.geschenk{height:auto;flex:none}
+:root{--flocke:#a9c6dc}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--flocke:#fff}}
+:root[data-theme="dark"]{--flocke:#fff}
+#schnee{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:25}
+#schnee i{position:absolute;top:-12px;border-radius:50%;background:var(--flocke);opacity:.6;animation:fall linear infinite}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+.lichter{display:flex;justify-content:space-between;align-items:flex-start;padding:0 .5rem;height:46px;position:relative}
+.lichter::before{content:"";position:absolute;left:0;right:0;top:6px;border-top:2px solid var(--line)}
+.lichter i{position:relative;width:12px;height:18px;border-radius:50% 50% 50% 50%/40% 40% 60% 60%;margin-top:8px;animation:funkeln 2.4s ease-in-out infinite}
+@keyframes funkeln{0%,100%{opacity:1;box-shadow:0 0 14px 3px currentColor}50%{opacity:.45;box-shadow:0 0 4px 0 currentColor}}
+.titelzeile{display:flex;align-items:flex-end;justify-content:center;gap:1rem}
+.titelzeile h1{margin:0}
+.baum{width:clamp(36px,10vw,64px);height:auto;flex:none}
+.stern{color:var(--gold);letter-spacing:.6em;margin:.8rem 0 0;text-align:center}
+.karte .ico{font-size:1.8rem;display:block;margin-bottom:.3rem}
+@media (prefers-reduced-motion:reduce){#schnee i,.lichter i{animation:none}}
+</style>
+</head>
+<body>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitel"><div class="lichter" data-lichter aria-hidden="true"></div><div><div class="kerze" aria-hidden="true"></div><h1 id="gtitel">L´s Web</h1><p>Wer bist du? Tippe auf deinen Namen.</p><div id="torwahl"></div><div id="gastzeile" style="margin-top:1rem"></div></div><div class="geschenke" aria-hidden="true"></div></div>
+<div id="schnee" aria-hidden="true"></div>
+<nav aria-label="Bereiche">
+<a href="#start">Start</a><a href="#wunschzettel">Wunschzettel</a><a href="#geschenke">Geschenke der Jahre</a><a href="#tresor">Tresor</a>
+</nav>
+<main>
+
+<section id="start">
+<div class="lichter" data-lichter aria-hidden="true"></div>
+<div class="hero">
+<div class="kerze" aria-hidden="true"></div>
+<div class="titelzeile"><svg class="baum" viewBox="0 0 64 86" aria-hidden="true"><polygon points="32,2 35,10 43,10 37,15 39,23 32,18 25,23 27,15 21,10 29,10" fill="#e8c46a"/><polygon points="32,14 50,40 14,40" fill="#2f7a4f"/><polygon points="32,28 56,58 8,58" fill="#26683f"/><polygon points="32,44 60,76 4,76" fill="#1f5833"/><rect x="28" y="76" width="8" height="9" fill="#6b4a2b"/><circle cx="28" cy="36" r="2.5" fill="#d94b4b"/><circle cx="40" cy="55" r="2.5" fill="#e8c46a"/><circle cx="22" cy="68" r="2.5" fill="#e8c46a"/><circle cx="44" cy="70" r="2.5" fill="#d94b4b"/></svg><h1>Weihnachten bei uns</h1><svg class="baum" viewBox="0 0 64 86" aria-hidden="true"><polygon points="32,2 35,10 43,10 37,15 39,23 32,18 25,23 27,15 21,10 29,10" fill="#e8c46a"/><polygon points="32,14 50,40 14,40" fill="#2f7a4f"/><polygon points="32,28 56,58 8,58" fill="#26683f"/><polygon points="32,44 60,76 4,76" fill="#1f5833"/><rect x="28" y="76" width="8" height="9" fill="#6b4a2b"/><circle cx="36" cy="36" r="2.5" fill="#e8c46a"/><circle cx="24" cy="55" r="2.5" fill="#d94b4b"/><circle cx="42" cy="68" r="2.5" fill="#e8c46a"/><circle cx="20" cy="70" r="2.5" fill="#d94b4b"/></svg></div>
+<p class="stern" aria-hidden="true">✦ ✦ ✦</p>
+<p>Für uns sieben, mit allem, was wir uns wünschen, schenken und erinnern.</p>
+<div class="zahl" id="countdown"></div>
+</div>
+<div class="karten">
+<a class="karte" href="#wunschzettel"><span class="ico" aria-hidden="true">🎁</span><h3>Wunschzettel</h3><p>Trag ein, was du dir wünschst, und sieh, was andere sich wünschen.</p></a>
+<a class="karte" href="#geschenke"><span class="ico" aria-hidden="true">📖</span><h3>Geschenke der Jahre</h3><p>Was wir uns bisher geschenkt haben.</p></a>
+<a class="karte" href="#tresor"><span class="ico" aria-hidden="true">🔒</span><h3>Der Tresor</h3><p>Sieben Rätsel, sieben Ziffern, ein Geschenk.</p></a>
+</div>
+</section>
+
+<section id="wunschzettel">
+<h2>Wunschzettel</h2>
+<p class="hinweis" id="wstatus"></p>
+<div id="wlisten"></div>
+</section>
+
+<section id="geschenke">
+<h2>Geschenke der Jahre</h2>
+<p>Hier sammeln wir jedes Jahr, was wir uns schenken. Trag bei dir ein, was du bekommen hast und von wem.</p>
+<p class="hinweis" id="gstatus"></p>
+<div class="zeit" id="zeit"></div>
+</section>
+
+<section id="tresor">
+<h2>Der Tresor</h2>
+<p>Jeder von euch hat ein eigenes Rätsel, und die Lösung ist eine Ziffer. Alle sechs Ziffern zusammen sind der Code für den Tresor. In welcher Reihenfolge sie stehen, müsst ihr selbst herausfinden.</p>
+<div class="tresor" id="tresorbox"><div class="tor" aria-hidden="true">🔒</div><div class="zeile" style="justify-content:center;margin-top:1rem"><input id="codein" inputmode="numeric" maxlength="6" placeholder="Code" aria-label="Tresorcode" autocomplete="off" style="flex:0 1 160px;text-align:center"><button id="codebtn">Öffnen</button></div><div id="tstatus" class="hinweis" style="margin-top:.6rem"></div></div>
+<div id="raetsel"></div>
+<div id="buch" hidden>
+<h2>Mein Leben, Jahr für Jahr</h2>
+<div class="box"><div class="foto" id="bfoto"></div><h3 id="btitel"></h3><p id="btext"></p>
+<div class="buchnav"><button class="leise" id="zurueck">Zurück</button><span class="hinweis" id="bzahl"></span><button id="weiter">Weiter</button></div><div id="bedit"></div></div>
+</div>
+</section>
+
+</main>
+<footer style="text-align:center;padding:0 1rem 3rem"><button class="leise" id="wechsel">Nicht du? Name wechseln</button></footer>
+<script>
+var FAMILIE=["Mama","Papa","Oma","Opa","Jayden","Jarno","Luan"];
+var JAHRE=[2026,2025],gjahr=2026,gifts=[];
+var CODE="170711";
+var RAETSEL={};
+[["Mama","7"],["Papa","1"],["Oma","0"],["Opa","1"],["Jayden","7"],["Jarno","1"]].forEach(function(x){RAETSEL[x[0]]={ziffer:x[1],antwort:"tanne",frage:["Hier beginnt das Rätsel für "+x[0]+".","Dieser Text wird später durch ein längeres, persönliches Rätsel ersetzt. Zum Ausprobieren lautet die Antwort „tanne“."]}});
+var BUCH=[];for(var j=2011;j<=2026;j++)BUCH.push({titel:String(j),text:"Hier erzählen wir, was in diesem Jahr passiert ist.",foto:""});var buchdaten={};
+
+var db=null,canWrite=false,dbWrite=false,me="",wishes=[],solved={},bseite=0;
+function $(id){return document.getElementById(id)}
+function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
+
+/* Navigation über #name */
+var VIEWS=["start","wunschzettel","geschenke","tresor"];
+function route(){var h=(location.hash||"#start").slice(1);if(VIEWS.indexOf(h)<0)h="start";
+VIEWS.forEach(function(v){$(v).classList.toggle("on",v===h)});
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+
+/* Countdown */
+(function(){var now=new Date(),y=now.getFullYear(),t=new Date(y,11,24);var d=Math.ceil((t-new Date(y,now.getMonth(),now.getDate()))/864e5);
+$("countdown").textContent=d>0?"Noch "+d+(d===1?" Tag":" Tage")+" bis Heiligabend":d===0?"Heute ist Heiligabend":"Frohe Weihnachten"})();
+
+function fehlerG(){$("gstatus").textContent="Das hat nicht geklappt. Versuch es noch einmal."}
+function renderG(){var box=$("zeit");box.textContent="";
+var tabs=el("div",null,"zeile");tabs.style.marginBottom="1rem";
+JAHRE.forEach(function(j){var b=el("button",String(j),j===gjahr?"":"leise");b.onclick=function(){gjahr=j;renderG()};tabs.appendChild(b)});box.appendChild(tabs);
+if(gjahr===2025)box.appendChild(el("p","Letztes Jahr hat noch niemand etwas aufgeschrieben. Trag nach, woran du dich erinnerst.","hinweis"));
+FAMILIE.forEach(function(p){var b=el("div",null,"box");b.appendChild(el("h3",p===me?p+" (du)":p));
+var mine=gifts.filter(function(g){return g.jahr===gjahr&&g.an===p});
+if(!mine.length)b.appendChild(el("p","Noch nichts eingetragen.","leer"));
+var ul=el("ul",null,"liste");
+mine.forEach(function(g){var li=el("li");li.appendChild(el("span",g.text+(g.von?" (von "+g.von+")":"")));
+if(p===me){var d=el("button","Löschen","leise");d.disabled=!canWrite;d.onclick=function(){db.collection("geschenke").doc(g.id).delete().catch(fehlerG)};li.appendChild(d)}
+ul.appendChild(li)});
+b.appendChild(ul);
+if(p===me){var z=el("div",null,"zeile");z.style.marginTop=".8rem";
+var i=el("input");i.placeholder="Was hast du bekommen?";i.setAttribute("aria-label","Geschenk");i.disabled=!canWrite;
+var s=el("div",null,"zeile");s.style.cssText="gap:.4rem 1rem;flex-basis:100%";s.setAttribute("role","group");s.setAttribute("aria-label","Von wem");
+var boxen=[];
+FAMILIE.filter(function(n){return n!==me}).forEach(function(n){var l=el("label");var cb=el("input");cb.type="checkbox";cb.value=n;cb.disabled=!canWrite;cb.style.cssText="padding:0;margin-right:.35rem";boxen.push(cb);l.appendChild(cb);l.appendChild(document.createTextNode(n));s.appendChild(l)});
+var a=el("button","Hinzufügen");a.disabled=!canWrite;
+var add=function(){var v=i.value.trim();if(!v)return;var vs=boxen.filter(function(c){return c.checked}).map(function(c){return c.value});var von=vs.length>1?vs.slice(0,-1).join(", ")+" und "+vs[vs.length-1]:(vs[0]||"");db.collection("geschenke").add({jahr:gjahr,an:me,von:von,text:v,t:Date.now()}).catch(fehlerG);i.value="";boxen.forEach(function(c){c.checked=false})};
+a.onclick=add;i.addEventListener("keydown",function(e){if(e.key==="Enter")add()});
+z.appendChild(i);z.appendChild(a);var vl=el("p","Von wem? (mehrere möglich, kann leer bleiben)","hinweis");vl.style.cssText="flex-basis:100%;margin:.3rem 0 0";z.appendChild(vl);z.appendChild(s);b.appendChild(z)}
+box.appendChild(b)})}
+
+/* Wunschzettel */
+function setMe(n){me=n;canWrite=dbWrite&&n!=="Gast";
+if(n==="Gast"){$("wstatus").textContent="Als Gast kannst du nur ansehen, aber nichts ändern.";$("gstatus").textContent=$("wstatus").textContent}
+else if($("wstatus").textContent.indexOf("Gast")>=0){$("wstatus").textContent="";$("gstatus").textContent=""}
+try{localStorage.setItem("ich",n)}catch(e){}$("gate").hidden=true;renderW();renderT();renderG()}
+try{var s=localStorage.getItem("ich");if(s&&(FAMILIE.indexOf(s)>=0||s==="Gast")){me=s;$("gate").hidden=true}}catch(e){}
+FAMILIE.forEach(function(n){var b=el("button",n);b.onclick=function(){setMe(n)};$("torwahl").appendChild(b)});
+(function(){var g=el("button","Gast","leise");g.onclick=function(){setMe("Gast")};$("gastzeile").appendChild(g)})();
+$("wechsel").onclick=function(){me="";try{localStorage.removeItem("ich")}catch(e){}$("gate").hidden=false;renderW();renderT();renderG()};
+
+function fehler(){$("wstatus").textContent="Das hat nicht geklappt. Versuch es noch einmal."}
+function renderW(){var box=$("wlisten");box.textContent="";
+FAMILIE.forEach(function(p){var b=el("div",null,"box");b.appendChild(el("h3",p===me?p+" (du)":p));
+var mine=wishes.filter(function(w){return w.person===p});
+var ul=el("ul",null,"liste");
+if(!mine.length)b.appendChild(el("p","Noch nichts auf der Liste.","leer"));
+mine.forEach(function(w){var li=el("li");var t=el("span",w.text);li.appendChild(t);var r=el("span");
+if(p===me){var d=el("button","Löschen","leise");d.disabled=!canWrite;d.onclick=function(){db.collection("wishes").doc(w.id).delete().catch(fehler)};r.appendChild(d)}
+else{if(w.claimedBy){r.appendChild(el("span","Besorgt von "+w.claimedBy+" ","hinweis"))}
+var c=el("button",w.claimedBy===me?"Doch nicht":"Besorge ich",w.claimedBy&&w.claimedBy!==me?"leise":"");
+c.disabled=!canWrite||(w.claimedBy&&w.claimedBy!==me);
+c.onclick=function(){db.collection("wishes").doc(w.id).update({claimedBy:w.claimedBy===me?"":me}).catch(fehler)};r.appendChild(c)}
+li.appendChild(r);ul.appendChild(li)});
+b.appendChild(ul);
+if(p===me){var z=el("div",null,"zeile");z.style.marginTop=".8rem";var i=el("input");i.placeholder="Neuer Wunsch";i.setAttribute("aria-label","Neuer Wunsch");i.disabled=!canWrite;
+var a=el("button","Hinzufügen");a.disabled=!canWrite;
+var add=function(){var v=i.value.trim();if(!v)return;db.collection("wishes").add({person:me,text:v,claimedBy:"",t:Date.now()});i.value=""};
+a.onclick=add;i.addEventListener("keydown",function(e){if(e.key==="Enter")add()});z.appendChild(i);z.appendChild(a);b.appendChild(z)}
+box.appendChild(b)})}
+renderW();
+
+/* Tresor */
+function norm(s){return String(s).toLowerCase().replace(/[^a-z0-9äöüß]/g,"")}
+var ANREDE={Mama:"deinen Sohn",Papa:"deinen Sohn",Oma:"deinen Enkel",Opa:"deinen Enkel",Jayden:"deinen Bruder",Jarno:"deinen Bruder"};
+var QUIZ=[
+{q:"Was ist Luans Lieblingsspiel?",typ:"text",richtig:["valorant"]},
+{q:"Welches dieser drei Pokémon ist Luans Liebling?",typ:"wahl",optionen:["Rasaff","Relaxo","Pikachu"],richtig:["rasaff"]},
+{q:"Welche ist Luans Lieblingssorte bei Milka?",typ:"text",richtig:["oreo"]},
+{q:"Wer ist Luans Lieblingsfußballspieler?",typ:"text",richtig:["reus","marcoreus"]},
+{q:"Wie lautet Luans Gamertag?",typ:"text",richtig:["leluan"]}];
+Object.keys(RAETSEL).forEach(function(n){RAETSEL[n].intro=["Hier beginnt das Rätsel für "+n+". Es wird noch durch ein persönliches Rätsel ersetzt."];RAETSEL[n].fragen=[{q:"Zum Ausprobieren: Wie lautet die Lösung?",typ:"text",richtig:["tanne"]}]});
+RAETSEL.Mama.intro=["Wie gut kennst du deinen Sohn Luan? Beantworte alle fünf Fragen richtig, dann bekommst du deine Ziffer für den Tresor."];RAETSEL.Mama.fragen=QUIZ;
+RAETSEL.Papa.intro=["Kommissar Papa, wir haben einen Fall! Am Heiligabend ist das letzte Weihnachtsplätzchen vom Teller verschwunden. Der Teller stand in der Küche, und alle Spuren führen dorthin.","Fünf Verdächtige wurden befragt. Jeder sagt, wo er war und wen er dort gesehen hat:","Opa sagt: „Ich war im Wohnzimmer und habe dort Oma gesehen, wie sie vor dem Fernseher eingeschlafen ist.“","Oma sagt: „Ich war im Wohnzimmer und habe außer Opa niemanden gesehen.“","Jarno sagt: „Ich war im Wohnzimmer und habe dort Opa gesehen, wie er Kreuzworträtsel gelöst hat.“","Jayden sagt: „Ich war im Garten und habe dort Luan gesehen, wie er einen Schneemann gebaut hat.“","Luan sagt: „Ich war im Garten und habe dort Jayden gesehen, wie er mit Schneebällen geworfen hat.“","Das weiß die Polizei sicher: Nur der Täter war zur Tatzeit in der Küche. Der Täter lügt, alle anderen sagen die Wahrheit. Wer jemanden in einem Raum gesehen hat, war mit ihm zusammen in diesem Raum."];
+RAETSEL.Papa.fragen=[{q:"Wer hat das Weihnachtsplätzchen stibitzt?",typ:"text",richtig:["jarno"]}];
+RAETSEL.Oma.intro=["Liebe Oma, im Garten ist Luan etwas durcheinandergeraten: Fünf Pflanzen sind aus dem Beet verschwunden, und nur du als Gartenprofi kannst sie wiederfinden.","Errate anhand der Hinweise, welche Pflanze gemeint ist. Danach nimmst du von jeder Pflanze den Anfangsbuchstaben und setzt sie in der Reihenfolge der Hinweise zu einem Lösungswort zusammen."];
+RAETSEL.Oma.fragen=[
+{q:"Im Herbst steckst du ihre Zwiebel in die Erde, und im Frühling blüht sie in vielen Farben. Holland ist berühmt für ihre riesigen Felder. Welche Blume ist das?",typ:"text",richtig:["tulpe","tulpen"]},
+{q:"Dieser Baum trägt im Herbst Früchte. Heißt es nicht, eine davon am Tag halte den Arzt fern? Welcher Baum ist das?",typ:"text",richtig:["apfel","apfelbaum"]},
+{q:"Diese gelbe Frühlingsblume blüht rund um Ostern und heißt deshalb auch Osterglocke. Ihr eigentlicher Name stammt von einem eitlen Jüngling aus einer griechischen Sage. Welche Blume ist das?",typ:"text",richtig:["narzisse","narzissen","osterglocke","osterglocken"]},
+{q:"Ihr Name steht im Gewürzregal, und in Glühwein und vielen Weihnachtsplätzchen ist sie zu schmecken. Als Blume hat sie gezackte Blütenblätter und duftet würzig. Welche Pflanze ist das?",typ:"text",richtig:["nelke","nelken"]},
+{q:"Diese Kletterpflanze bleibt auch im Winter grün und wächst ganze Hauswände hoch. Welche Pflanze ist das?",typ:"text",richtig:["efeu"]},
+{q:"Welches Lösungswort ergeben die fünf Anfangsbuchstaben der Reihe nach?",typ:"text",richtig:["tanne"]}];
+RAETSEL.Opa.intro=["Lieber Opa, heute ist großer Sportabend, und du bist der Schiedsrichter. Vier Sportarten, vier Fragen, und zum Schluss gibt es ein Rechenfinale.","Antworte mit Zahlen, nur eine Antwort ist ein Wort. Wenn alles stimmt, bekommst du deine Ziffer."];
+RAETSEL.Opa.fragen=[
+{q:"Pétanque: Welchen Platz hat Luan bei der Tête-Landesmeisterschaft belegt?",typ:"text",richtig:["3","drei","dritter","dritterplatz","platz3","3platz"]},
+{q:"Kegeln: Wie heißt beim klassischen Kegeln der mittlere Kegel?",typ:"text",richtig:["könig","koenig","derkönig"]},
+{q:"Snooker: Wie viele rote Kugeln liegen zu Beginn eines Frames auf dem Tisch?",typ:"text",richtig:["15","fünfzehn"]},
+{q:"MotoGP: Wie viele Punkte bekommt der Sieger des Hauptrennens am Sonntag?",typ:"text",richtig:["25","fünfundzwanzig"]},
+{q:"Rechenfinale: Zähle die Zahlen deiner Antworten zu Pétanque, Snooker und MotoGP zusammen. Wie lautet die Summe?",typ:"text",richtig:["43","dreiundvierzig"]}];
+RAETSEL.Jayden.intro=["Lieber Jayden, drei Aufgaben warten auf dich: eine aus dem Labor, eine von der Straße und eine aus dem Stadion.","Du bist angehender Chemiker, frisch gebackener Autofahrer und kennst dich hoffentlich auch beim Fußball aus. Wenn alles stimmt, bekommst du deine Ziffer."];
+RAETSEL.Jayden.fragen=[
+{q:"Labor: Beim Plätzchenbacken lockert Natron (Natriumhydrogencarbonat) den Teig, weil es beim Erhitzen ein Gas freisetzt. Welches Gas ist das?",typ:"text",richtig:["kohlendioxid","kohlenstoffdioxid","co2"]},
+{q:"Führerschein: Papa fährt auf einer Vorfahrtstraße innerhalb geschlossener Ortschaft und will nach links abbiegen. Welches Verhalten ist richtig? (Mehrere Antworten sind möglich.)",typ:"mehrfach",optionen:["Vor Luan abbiegen","Blinken","Wegen Luan umdrehen (aus Respekt)"],richtig:["23"]},
+{q:"Stadion: In welchem Jahr wurde Fortuna Düsseldorf Deutscher Meister?",typ:"text",richtig:["1933"]}];
+RAETSEL.Jarno.intro=["Lieber Jarno, die Grand Line, das Dorf Konoha und die Welt der Pokémon warten auf dich, und diesmal nur für echte Kenner.","Wenn du alle drei richtig beantwortest, bekommst du deine Ziffer."];
+RAETSEL.Jarno.fragen=[
+{q:"One Piece: Wie heißt das schwarze Schwert, das einst dem Samurai Ryuma gehörte und das Zorro seit Thriller Bark besitzt?",typ:"text",richtig:["shusui"]},
+{q:"One Piece: Wie heißt das Schiff von Gol D. Roger und seiner Crew?",typ:"text",richtig:["orojackson"]},
+{q:"One Piece: Wie heißt die antike Waffe, deren Baupläne in Water Seven versteckt waren?",typ:"text",richtig:["pluton"]},
+{q:"Naruto: Wie heißt Kakashis Vater, der auch „der weiße Reisszahn von Konoha“ genannt wurde?",typ:"text",richtig:["sakumo","sakumohatake"]},
+{q:"Naruto: Wie heißt die achtschwänzige Schweifbestie, die in Killer B versiegelt ist?",typ:"text",richtig:["gyuki","gyuuki","gyki","hachibi"]},
+{q:"Naruto: Welches Kekkei Genkai nutzt Haku, das Wind- und Wasserchakra kombiniert?",typ:"text",richtig:["hyoton","hyouton","hyton","eis","eiselement"]},
+{q:"Pokémon: Wie viele verschiedene Entwicklungen hat Evoli?",typ:"text",richtig:["8","acht"]}];
+var offen=false,geloest={};
+function renderT(){var box=$("raetsel");box.textContent="";$("buch").hidden=!(offen||me==="Luan");$("tresorbox").classList.toggle("auf",offen);
+$("tstatus").textContent=offen?"Der Tresor ist offen!":$("tstatus").textContent;
+if(!me)return;$("codein").disabled=me==="Gast";$("codebtn").disabled=me==="Gast";var r=RAETSEL[me];
+if(!r){box.appendChild(el("p",me==="Gast"?"Als Gast kannst du sehen, dass es für jeden aus der Familie ein eigenes Rätsel gibt. Lösen können es nur die Familienmitglieder.":"Du hast kein Rätsel, denn du hast die Seite gebaut. Schau zu, wie die anderen rätseln.","hinweis"));renderB();return}
+var b=el("div",null,"box");b.appendChild(el("h3","Dein Rätsel, "+me));
+r.intro.forEach(function(t){b.appendChild(el("p",t))});
+if(geloest[me]){b.appendChild(el("p","Richtig gelöst. Deine Ziffer ist "+r.ziffer+". Merk sie dir gut und schreib sie dir auf."));box.appendChild(b);renderB();return}
+var felder=[];
+r.fragen.forEach(function(f,n){var w=el("div");w.style.margin="1.1rem 0";var lab=el("p",(n+1)+". "+f.q);lab.style.fontWeight="600";lab.style.margin="0 0 .4rem";w.appendChild(lab);
+if(f.typ==="mehrfach"){var g2=el("div");g2.style.cssText="display:flex;flex-direction:column;gap:.5rem";f.optionen.forEach(function(o,k){var l=el("label");var cb=el("input");cb.type="checkbox";cb.value=String(k+1);cb.style.cssText="padding:0;margin-right:.5rem";l.appendChild(cb);l.appendChild(document.createTextNode(o));g2.appendChild(l)});w.appendChild(g2);felder.push(function(){return Array.prototype.map.call(g2.querySelectorAll("input:checked"),function(c){return c.value}).join("")})}else if(f.typ==="wahl"){var g=el("div",null,"zeile");g.style.gap="1.2rem";f.optionen.forEach(function(o){var l=el("label");var rb=el("input");rb.type="radio";rb.name="f"+n;rb.value=o;rb.style.cssText="padding:0;margin-right:.4rem";l.appendChild(rb);l.appendChild(document.createTextNode(o));g.appendChild(l)});w.appendChild(g);felder.push(function(){var c=g.querySelector("input:checked");return c?c.value:""})}
+else{var i=el("input");i.setAttribute("aria-label",f.q);i.placeholder="Deine Antwort";i.style.width="100%";w.appendChild(i);felder.push(function(){return i.value})}
+b.appendChild(w)});
+var bt=el("button","Prüfen");var m=el("p",null,"hinweis");
+bt.onclick=function(){var fehl=[];r.fragen.forEach(function(f,n){if(f.richtig.indexOf(norm(felder[n]()))<0)fehl.push(n+1)});
+if(!fehl.length){geloest[me]=true;renderT()}
+else m.textContent=fehl.length===r.fragen.length?"Hier stimmt noch nichts. Versuch es noch einmal.":"Nicht alles stimmt. Schau dir noch einmal Frage "+fehl.join(", ")+" an."};
+b.appendChild(bt);b.appendChild(m);box.appendChild(b);renderB()}
+function pruefeCode(){if($("codein").value.trim()===CODE){offen=true;renderT()}else $("tstatus").textContent="Das ist nicht der richtige Code."}
+$("codebtn").onclick=pruefeCode;$("codein").addEventListener("keydown",function(e){if(e.key==="Enter")pruefeCode()});
+function verkleinern(file,cb){var r=new FileReader();r.onerror=function(){cb("")};r.onload=function(){var im=new Image();im.onerror=function(){cb("")};im.onload=function(){var out="";[[1000,.72],[900,.6],[760,.5],[600,.45]].some(function(s){var k=Math.min(1,s[0]/Math.max(im.width,im.height));var c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",s[1]);return out.length<190000});cb(out.length<190000?out:"")};im.src=r.result};r.readAsDataURL(file)}
+function renderEdit(d,titel){var box=$("bedit");box.textContent="";if(me!=="Luan"||!canWrite)return;
+var w=el("div");w.style.cssText="margin-top:1.2rem;border-top:1px solid var(--line);padding-top:1rem";
+w.appendChild(el("h3","Diese Seite bearbeiten"));
+var ti=el("input");ti.value=titel;ti.setAttribute("aria-label","Überschrift");ti.style.width="100%";
+var tx=el("textarea");tx.value=d.text||"";tx.placeholder="Text zu diesem Jahr";tx.rows=5;tx.setAttribute("aria-label","Text");tx.style.cssText="width:100%;margin-top:.6rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;font:inherit;color:var(--text)";
+var fi=el("input");fi.type="file";fi.accept="image/*";fi.setAttribute("aria-label","Foto");fi.style.cssText="margin-top:.6rem;width:100%";
+var st=el("p",null,"hinweis");var z=el("div",null,"zeile");z.style.marginTop=".6rem";
+var sp=el("button","Speichern");var rm=el("button","Foto entfernen","leise");
+var ref=function(){return db.collection("buch").doc("s"+bseite)};
+var ok=function(){st.textContent="Gespeichert."},bad=function(){st.textContent="Das hat nicht geklappt. Vielleicht ist das Foto zu groß."};
+sp.onclick=function(){st.textContent="Speichere …";var data={titel:ti.value.trim(),text:tx.value,foto:d.foto||"",t:Date.now()};
+var fertig=function(){ref().set(data).then(ok).catch(bad)};
+if(fi.files[0])verkleinern(fi.files[0],function(url){if(!url){st.textContent="Das Foto konnte nicht verarbeitet werden.";return}data.foto=url;fertig()});else fertig()};
+rm.onclick=function(){ref().set({titel:ti.value.trim(),text:tx.value,foto:"",t:Date.now()}).then(ok).catch(bad)};
+z.appendChild(sp);z.appendChild(rm);w.appendChild(ti);w.appendChild(tx);w.appendChild(fi);w.appendChild(z);w.appendChild(st);box.appendChild(w)}
+function renderB(){var d=buchdaten["s"+bseite]||{},p=BUCH[bseite],titel=d.titel||p.titel,text=d.text||p.text,foto=d.foto||p.foto;
+$("btitel").textContent=titel;$("btext").textContent=text;
+var f=$("bfoto");f.textContent="";if(foto){var im=el("img");im.src=foto;im.alt=titel;f.appendChild(im)}else f.textContent="Foto folgt";
+$("bzahl").textContent="Seite "+(bseite+1)+" von "+BUCH.length;$("zurueck").disabled=bseite===0;$("weiter").disabled=bseite===BUCH.length-1;
+renderEdit(d,titel)}
+$("zurueck").onclick=function(){bseite--;renderB()};$("weiter").onclick=function(){bseite++;renderB()};
+renderT();renderG();
+
+/* Deko */
+(function(){var f=["#e0483f","#e8c46a","#3fa66b","#4a8fe0"];
+document.querySelectorAll("[data-lichter]").forEach(function(c){for(var k=0;k<14;k++){var b=document.createElement("i");b.style.background=f[k%4];b.style.color=f[k%4];b.style.animationDelay=(k%5)*.4+"s";c.appendChild(b)}});
+var s=$("schnee");for(var k=0;k<28;k++){var h=document.createElement("i");var g=3+Math.random()*4;h.style.cssText="left:"+Math.random()*100+"%;width:"+g+"px;height:"+g+"px;animation-duration:"+(8+Math.random()*10)+"s;animation-delay:-"+Math.random()*14+"s";s.appendChild(h)}})();
+
+/* Einstieg-Deko */
+(function(){var gt=$("gtitel"),tz=document.createElement("div"),b=document.querySelectorAll("#start .baum");tz.className="titelzeile";gt.parentNode.insertBefore(tz,gt);tz.appendChild(b[0].cloneNode(true));tz.appendChild(gt);tz.appendChild(b[1].cloneNode(true));
+var G=[["#d94b4b","#e8c46a",44],["#2f7a4f","#d94b4b",36],["#4a8fe0","#e8c46a",50],["#e8c46a","#d94b4b",38],["#8e5bd0","#e8c46a",44]];
+document.querySelector("#gate .geschenke").innerHTML=G.map(function(x){return '<svg class="geschenk" style="width:'+x[2]+'px" viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="22" fill="'+x[0]+'"/><rect x="2" y="10" width="36" height="8" fill="'+x[0]+'" stroke="rgba(0,0,0,.18)"/><rect x="18" y="10" width="4" height="28" fill="'+x[1]+'"/><path d="M20 10C12 0 6 8 14 10ZM20 10C28 0 34 8 26 10Z" fill="'+x[1]+'"/></svg>'}).join("");
+var gate=$("gate");for(var k=0;k<16;k++){var st=document.createElement("span");st.textContent="✦";st.setAttribute("aria-hidden","true");st.className="glanz";st.style.cssText="left:"+Math.random()*96+"%;top:"+(8+Math.random()*78)+"%;font-size:"+(10+Math.random()*14)+"px;animation-delay:-"+Math.random()*4+"s";gate.appendChild(st)}})();
+
+/* Gemeinsame Daten */
+(async function(){try{
+if(!window.claude)return;
+db=await claude.use("db");if(!db){$("wstatus").textContent="Der Wunschzettel braucht eine Anmeldung, um gemeinsam zu funktionieren.";return}
+var u=await claude.use("user");var cw=u?await u.can("data.write"):null;dbWrite=cw!==false;canWrite=dbWrite&&me!=="Gast";
+if(!canWrite)$("wstatus").textContent="Du kannst die Wünsche lesen, aber nicht ändern.";
+db.collection("wishes").orderBy("t").onSnapshot(function(sn){wishes=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderW()},function(){});
+db.collection("geschenke").orderBy("t").onSnapshot(function(sn){gifts=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderG()},function(){});
+db.collection("buch").onSnapshot(function(sn){buchdaten={};sn.docs.forEach(function(d){buchdaten[d.id]=Object.assign({},d.data())});renderB()},function(){});
+renderW();renderG();
+}catch(e){}})();
+</script>
+</body>
+</html>
