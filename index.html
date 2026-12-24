@@ -137,30 +137,8 @@ ul.liste li{display:flex;gap:.6rem;align-items:center;justify-content:space-betw
 
 </main>
 <footer style="text-align:center;padding:0 1rem 3rem"><button class="leise" id="wechsel">Nicht du? Name wechseln</button></footer>
+<script src="cloud.js"></script>
 <script>
-
-/* Lokale Speicherung für den Betrieb auf GitHub Pages. */
-var lokalDB=(function(){
-  var prefix="weihnachten-v1:", listeners=[];
-  function read(name){return JSON.parse(localStorage.getItem(prefix+name)||"{}")}
-  function notify(name){listeners.forEach(function(l){if(l.name===name)l.cb(snapshot(name))})}
-  function snapshot(name){var data=read(name);return {docs:Object.keys(data).sort(function(a,b){return (data[a].t||0)-(data[b].t||0)}).map(function(id){return {id:id,data:function(){return data[id]}}})}}
-  function change(name,fn){return Promise.resolve().then(function(){var data=read(name);fn(data);localStorage.setItem(prefix+name,JSON.stringify(data));notify(name)})}
-  function collection(name){
-    return {
-      orderBy:function(){return this},
-      onSnapshot:function(cb){listeners.push({name:name,cb:cb});cb(snapshot(name))},
-      add:function(value){return change(name,function(d){var id=Date.now().toString(36)+Math.random().toString(36).slice(2);d[id]=value})},
-      doc:function(id){return {
-        set:function(v){return change(name,function(d){d[id]=v})},
-        update:function(v){return change(name,function(d){if(!d[id])throw Error("Eintrag fehlt");Object.assign(d[id],v)})},
-        delete:function(){return change(name,function(d){delete d[id]})}
-      }}
-    }
-  }
-  window.addEventListener("storage",function(e){if(e.key&&e.key.indexOf(prefix)===0)notify(e.key.slice(prefix.length))});
-  return {collection:collection}
-})();
 
 var FAMILIE=["Mama","Papa","Oma","Opa","Jayden","Jarno","Luan"];
 var JAHRE=[2026,2025],gjahr=2026,gifts=[];
@@ -337,12 +315,7 @@ document.querySelector("#gate .geschenke").innerHTML=G.map(function(x){return '<
 var gate=$("gate");for(var k=0;k<16;k++){var st=document.createElement("span");st.textContent="✦";st.setAttribute("aria-hidden","true");st.className="glanz";st.style.cssText="left:"+Math.random()*96+"%;top:"+(8+Math.random()*78)+"%;font-size:"+(10+Math.random()*14)+"px;animation-delay:-"+Math.random()*4+"s";gate.appendChild(st)}})();
 
 
-/* Lokale Daten */
-db=lokalDB;dbWrite=true;canWrite=me!=="Gast"&&!!me;
-db.collection("wishes").orderBy("t").onSnapshot(function(sn){wishes=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderW()});
-db.collection("geschenke").orderBy("t").onSnapshot(function(sn){gifts=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderG()});
-db.collection("buch").onSnapshot(function(sn){buchdaten={};sn.docs.forEach(function(d){buchdaten[d.id]=Object.assign({},d.data())});renderB()});
-$("lokalhinweis").textContent="Einträge werden nur in diesem Browser gespeichert und nicht zwischen Geräten synchronisiert. Die Namenswahl ist kein Passwortschutz.";
+startCloud();
 </script>
 </body>
 </html>
