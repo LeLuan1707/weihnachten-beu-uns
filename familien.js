@@ -7,17 +7,36 @@ let cloudClient, cloudUser, cloudAdmin=false, quizCache=null;
 const cloudReady=(async()=>{
   const panel=document.createElement("div");
   panel.style.cssText="position:fixed;inset:0;z-index:2000;background:#0c241d;color:#f3ead2;display:grid;place-items:center;padding:1.5rem";
-  panel.innerHTML='<div style="max-width:400px;width:100%"><h2>Familien-Login</h2><p>Mit deiner eingeladenen E-Mail-Adresse anmelden.</p><form><input type="email" required placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse" style="width:100%;margin-bottom:1rem"><button>Anmeldelink senden</button></form><p role="status"></p></div>';
+  panel.innerHTML='<div style="max-width:400px;width:100%"><h2>Familien-Login</h2><p>Mit deiner eingeladenen E-Mail-Adresse anmelden.</p><form><input type="email" required placeholder="E-Mail-Adresse" aria-label="E-Mail-Adresse" style="width:100%;margin-bottom:1rem"><input type="password" autocomplete="current-password" aria-label="Passwort" placeholder="Passwort" hidden style="width:100%;margin-bottom:1rem"><button type="submit">Anmeldelink senden</button> <button type="button" class="leise" id="login-mode">Mit Passwort anmelden</button></form><p role="status"></p></div>';
   document.body.appendChild(panel);
   const status=panel.querySelector('[role="status"]');
   status.textContent="Verbindung wird hergestellt …";
   try{
     const {createClient}=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     cloudClient=createClient(SB_URL,SB_KEY);
-    panel.querySelector("form").onsubmit=async e=>{
-      e.preventDefault();status.textContent="Link wird gesendet …";
-      const {error}=await cloudClient.auth.signInWithOtp({email:panel.querySelector("input").value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
-      status.textContent=error?"Anmeldung fehlgeschlagen. Prüfe deine Einladung.":"Bitte öffne den Link in deiner E-Mail.";
+    const form=panel.querySelector("form"), email=form.querySelector('input[type="email"]'), password=form.querySelector('input[type="password"]'), mode=panel.querySelector("#login-mode"), submit=form.querySelector('button[type="submit"]');
+    let passwordMode=false;
+    mode.onclick=()=>{
+      passwordMode=!passwordMode;password.hidden=!passwordMode;password.required=passwordMode;
+      submit.textContent=passwordMode?"Anmelden":"Anmeldelink senden";
+      mode.textContent=passwordMode?"Anmeldelink verwenden":"Mit Passwort anmelden";status.textContent="";
+    };
+    form.onsubmit=async e=>{
+      e.preventDefault();submit.disabled=true;status.textContent=passwordMode?"Anmeldung läuft …":"Link wird gesendet …";
+      try{
+        const result=passwordMode
+          ? await cloudClient.auth.signInWithPassword({email:email.value.trim(),password:password.value})
+          : await cloudClient.auth.signInWithOtp({email:email.value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
+        const error=result.error;
+        if(!error){status.textContent=passwordMode?"Angemeldet.":"Bitte öffne den Link in deiner E-Mail.";return}
+        if(error.code==="over_email_send_rate_limit"||error.code==="over_request_rate_limit"||error.status===429)
+          status.textContent="Zu viele E-Mails wurden angefordert. Bitte warte etwas und versuche es später erneut.";
+        else if(error.code==="email_address_not_authorized")
+          status.textContent="Supabase erlaubt den E-Mail-Versand an diese Adresse noch nicht. Bitte wende dich an den Quizmaster.";
+        else if(passwordMode)status.textContent="E-Mail oder Passwort stimmt nicht. Prüfe deine Eingaben.";
+        else status.textContent="Der Link konnte nicht gesendet werden. Prüfe die E-Mail-Adresse oder versuche es später erneut.";
+      }catch(e){status.textContent="Verbindung fehlgeschlagen. Bitte versuche es erneut."}
+      finally{submit.disabled=false;password.value=""}
     };
     let resolveReady, activated=false, activationPending=false;
     const ready=new Promise(r=>resolveReady=r);
@@ -39,6 +58,22 @@ const cloudReady=(async()=>{
         const out=document.createElement("button");out.id="cloud-logout";out.textContent="Abmelden";out.className="leise";
         out.onclick=async()=>{out.disabled=true;await cloudClient.auth.signOut();localStorage.removeItem("ich");location.replace(location.pathname)};
         document.querySelector("footer").appendChild(out);
+        const pw=document.createElement("button");pw.className="leise";pw.textContent="Passwort setzen";
+        pw.onclick=()=>{
+          if(document.getElementById("password-dialog"))return;
+          const d=document.createElement("dialog");d.id="password-dialog";
+          d.innerHTML='<form><h3>Passwort setzen</h3><p>Mindestens 12 Zeichen.</p><input type="password" autocomplete="new-password" required minlength="12" aria-label="Neues Passwort" placeholder="Neues Passwort"><input type="password" autocomplete="new-password" required minlength="12" aria-label="Passwort wiederholen" placeholder="Passwort wiederholen"><p role="status"></p><button type="submit">Speichern</button> <button type="button" class="leise">Schließen</button></form>';
+          document.body.appendChild(d);d.querySelector('button[type="button"]').onclick=()=>d.close();
+          d.onclose=()=>d.remove();
+          d.querySelector("form").onsubmit=async e=>{
+            e.preventDefault();const inputs=d.querySelectorAll("input"),st=d.querySelector('[role="status"]');
+            if(inputs[0].value!==inputs[1].value){st.textContent="Die Passwörter stimmen nicht überein.";return}
+            const {error}=await cloudClient.auth.updateUser({password:inputs[0].value});
+            if(error){st.textContent="Passwort konnte nicht gesetzt werden. Bitte melde dich erneut an.";return}
+            d.close();alert("Passwort gespeichert.");
+          };d.showModal();
+        };
+        document.querySelector("footer").appendChild(pw);
       }
       resolveReady();
       } finally { activationPending=false; }
