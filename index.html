@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <title>Weihnachten bei uns</title>
-<meta name="claude:search" content="Weihnachtsseite einer Familie mit Wunschzetteln, Geschenken der Jahre, Rätseln für jedes Familienmitglied, einem Tresor und einem Fotobuch mit einer Seite pro Jahr. Weihnachtlich dekoriert mit Lichterkette und Schneefall. Ähnlich wie ein digitaler Adventskalender oder eine Escape-Room-Familienseite.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;700&family=Nunito:wght@400;600&display=swap">
 <style>
@@ -83,16 +82,21 @@ ul.liste li{display:flex;gap:.6rem;align-items:center;justify-content:space-betw
 .stern{color:var(--gold);letter-spacing:.6em;margin:.8rem 0 0;text-align:center}
 .karte .ico{font-size:1.8rem;display:block;margin-bottom:.3rem}
 @media (prefers-reduced-motion:reduce){#schnee i,.lichter i{animation:none}}
+label.feld{display:flex;flex-direction:column;flex:1 1 160px;color:var(--soft);font-size:.9rem}label.feld input{flex:none}textarea{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:.5rem}
+.box img{max-width:100%;border-radius:8px}.box p{white-space:pre-wrap}.memo{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;max-width:360px}.memo button{aspect-ratio:1;padding:0;font-size:2rem;overflow:hidden}.memo img{width:100%;height:100%;object-fit:cover}canvas{width:100%;max-width:360px;border:2px solid var(--gold);border-radius:8px;display:block;margin:.6rem 0}
+.radw{position:relative;width:260px;margin:1.5rem auto}.radw>b{position:absolute;left:50%;top:-20px;transform:translateX(-50%);z-index:1;color:var(--gold);font-size:1.6rem}
+.rad{width:260px;height:260px;border-radius:50%;border:4px solid var(--gold);position:relative;transition:transform 4s cubic-bezier(.15,.7,.1,1)}.rad span{position:absolute;left:50%;top:50%;margin:-12px 0 0 -40px;width:80px;line-height:24px;text-align:center;color:#fff;font-weight:600}
+.quer{overflow-x:auto}.tafel{display:grid;grid-template-columns:repeat(5,minmax(86px,1fr));gap:.4rem;margin:1rem 0;text-align:center}.tafel b{font-size:.8rem;overflow-wrap:anywhere}.tafel button{font-size:1.4rem;padding:1rem 0}
+.box.dran{border:3px solid var(--gold)}.frage{position:fixed;inset:0;z-index:30;background:var(--bg);overflow:auto;padding:3rem 1rem;text-align:center}.frage .box{max-width:700px;margin:auto}.frage .zeile{justify-content:center;margin:.6rem 0}.gross{font-size:1.7rem}
 </style>
 </head>
 <body>
 <div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitel"><div class="lichter" data-lichter aria-hidden="true"></div><div><div class="kerze" aria-hidden="true"></div><h1 id="gtitel">L´s Web</h1><p>Wer bist du? Tippe auf deinen Namen.</p><div id="torwahl"></div><div id="gastzeile" style="margin-top:1rem"></div></div><div class="geschenke" aria-hidden="true"></div></div>
 <div id="schnee" aria-hidden="true"></div>
 <nav aria-label="Bereiche">
-<a href="#start">Start</a><a href="#wunschzettel">Wunschzettel</a><a href="#geschenke">Geschenke der Jahre</a><a href="#tresor">Tresor</a>
+<a href="#start">Start</a><a href="#weihnachten">Weihnachten 2026</a><a href="#spiele">Spiele</a><a href="#fotos">Fotos</a><a href="#kalender">Kalender</a><a href="#pinnwand">Pinnwand</a><a href="#kueche">Küche</a><a href="#turniere">Turniere</a><a href="#zeitkapsel">Zeitkapsel</a>
 </nav>
 <main>
-<p id="lokalhinweis" class="hinweis"></p>
 
 <section id="start">
 <div class="lichter" data-lichter aria-hidden="true"></div>
@@ -104,9 +108,14 @@ ul.liste li{display:flex;gap:.6rem;align-items:center;justify-content:space-betw
 <div class="zahl" id="countdown"></div>
 </div>
 <div class="karten">
-<a class="karte" href="#wunschzettel"><span class="ico" aria-hidden="true">🎁</span><h3>Wunschzettel</h3><p>Trag ein, was du dir wünschst, und sieh, was andere sich wünschen.</p></a>
-<a class="karte" href="#geschenke"><span class="ico" aria-hidden="true">📖</span><h3>Geschenke der Jahre</h3><p>Was wir uns bisher geschenkt haben.</p></a>
-<a class="karte" href="#tresor"><span class="ico" aria-hidden="true">🔒</span><h3>Der Tresor</h3><p>Sieben Rätsel, sieben Ziffern, ein Geschenk.</p></a>
+<a class="karte" href="#weihnachten"><span class="ico" aria-hidden="true">🎄</span><h3>Weihnachten 2026</h3><p>Wunschzettel, Geschenke und Tresor.</p></a>
+<a class="karte" href="#spiele"><span class="ico" aria-hidden="true">🎮</span><h3>Spiele</h3><p>Memory, Snake, Familienquiz und Bestenliste.</p></a>
+<a class="karte" href="#fotos"><span class="ico" aria-hidden="true">📷</span><h3>Fotos</h3><p>Eure Alben an einem Ort.</p></a>
+<a class="karte" href="#kalender"><span class="ico" aria-hidden="true">📅</span><h3>Kalender</h3><p>Geburtstage, Turniere und Ferien.</p></a>
+<a class="karte" href="#pinnwand"><span class="ico" aria-hidden="true">📌</span><h3>Pinnwand</h3><p>Kurze Nachrichten an alle.</p></a>
+<a class="karte" href="#kueche"><span class="ico" aria-hidden="true">🍲</span><h3>Küche</h3><p>Einkauf, Essensplan und Rezepte.</p></a>
+<a class="karte" href="#turniere"><span class="ico" aria-hidden="true">🏆</span><h3>Turniere</h3><p>Siege zählen und tippen.</p></a>
+<a class="karte" href="#zeitkapsel"><span class="ico" aria-hidden="true">⏳</span><h3>Zeitkapsel</h3><p>Nachrichten, die in einem Jahr aufgehen.</p></a>
 </div>
 </section>
 
@@ -129,20 +138,32 @@ ul.liste li{display:flex;gap:.6rem;align-items:center;justify-content:space-betw
 <div class="tresor" id="tresorbox"><div class="tor" aria-hidden="true">🔒</div><div class="zeile" style="justify-content:center;margin-top:1rem"><input id="codein" inputmode="numeric" maxlength="6" placeholder="Code" aria-label="Tresorcode" autocomplete="off" style="flex:0 1 160px;text-align:center"><button id="codebtn">Öffnen</button></div><div id="tstatus" class="hinweis" style="margin-top:.6rem"></div></div>
 <div id="raetsel"></div>
 <div id="buch" hidden>
-<h2>Mein Leben, Jahr für Jahr</h2>
-<div class="box"><div class="foto" id="bfoto"></div><h3 id="btitel"></h3><p id="btext"></p>
-<div class="buchnav"><button class="leise" id="zurueck">Zurück</button><span class="hinweis" id="bzahl"></span><button id="weiter">Weiter</button></div><div id="bedit"></div></div>
+<h2>Die große Weihnachtsshow</h2>
+<div id="show"></div>
 </div>
 </section>
 
+<section id="weihnachten"><h2>Weihnachten 2026</h2>
+<div class="karten">
+<a class="karte" href="#wunschzettel"><span class="ico" aria-hidden="true">🎁</span><h3>Wunschzettel</h3><p>Trag ein, was du dir wünschst, und sieh, was andere sich wünschen.</p></a>
+<a class="karte" href="#geschenke"><span class="ico" aria-hidden="true">📖</span><h3>Geschenke der Jahre</h3><p>Was wir uns bisher geschenkt haben.</p></a>
+<a class="karte" href="#tresor"><span class="ico" aria-hidden="true">🔒</span><h3>Der Tresor</h3><p>Sechs Rätsel, sechs Ziffern, ein Geschenk.</p></a>
+</div>
+</section>
+<section id="spiele"></section>
+<section id="fotos"></section>
+<section id="kalender"></section>
+<section id="pinnwand"></section>
+<section id="kueche"></section>
+<section id="turniere"></section>
+<section id="zeitkapsel"></section>
 </main>
 <footer style="text-align:center;padding:0 1rem 3rem"><button class="leise" id="wechsel">Nicht du? Name wechseln</button></footer>
-<script src="cloud.js"></script>
+<script src="familien.js"></script>
 <script>
-
 var FAMILIE=["Mama","Papa","Oma","Opa","Jayden","Jarno","Luan"];
 var JAHRE=[2026,2025],gjahr=2026,gifts=[];
-var CODE="170711";
+var CODE="";
 var RAETSEL={};
 [["Mama","7"],["Papa","1"],["Oma","0"],["Opa","1"],["Jayden","7"],["Jarno","1"]].forEach(function(x){RAETSEL[x[0]]={ziffer:x[1],antwort:"tanne",frage:["Hier beginnt das Rätsel für "+x[0]+".","Dieser Text wird später durch ein längeres, persönliches Rätsel ersetzt. Zum Ausprobieren lautet die Antwort „tanne“."]}});
 var BUCH=[];for(var j=2011;j<=2026;j++)BUCH.push({titel:String(j),text:"Hier erzählen wir, was in diesem Jahr passiert ist.",foto:""});var buchdaten={};
@@ -152,10 +173,10 @@ function $(id){return document.getElementById(id)}
 function el(t,txt,cls){var e=document.createElement(t);if(txt!=null)e.textContent=txt;if(cls)e.className=cls;return e}
 
 /* Navigation über #name */
-var VIEWS=["start","wunschzettel","geschenke","tresor"];
+var VIEWS=["start","wunschzettel","geschenke","tresor","weihnachten","spiele","fotos","kalender","pinnwand","kueche","turniere","zeitkapsel"];
 function route(){var h=(location.hash||"#start").slice(1);if(VIEWS.indexOf(h)<0)h="start";
 VIEWS.forEach(function(v){$(v).classList.toggle("on",v===h)});
-document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+h)});window.scrollTo(0,0)}
+document.querySelectorAll("nav a").forEach(function(a){a.classList.toggle("on",a.getAttribute("href")==="#"+(["wunschzettel","geschenke","tresor"].indexOf(h)>=0?"weihnachten":h))});window.scrollTo(0,0)}
 window.addEventListener("hashchange",route);route();
 
 /* Countdown */
@@ -190,7 +211,7 @@ box.appendChild(b)})}
 function setMe(n){me=n;canWrite=dbWrite&&n!=="Gast";
 if(n==="Gast"){$("wstatus").textContent="Als Gast kannst du nur ansehen, aber nichts ändern.";$("gstatus").textContent=$("wstatus").textContent}
 else if($("wstatus").textContent.indexOf("Gast")>=0){$("wstatus").textContent="";$("gstatus").textContent=""}
-try{localStorage.setItem("ich",n)}catch(e){}$("gate").hidden=true;renderW();renderT();renderG()}
+$("codein").value="";$("tstatus").textContent="";try{localStorage.setItem("ich",n)}catch(e){}$("gate").hidden=true;renderW();renderT();renderG()}
 try{var s=localStorage.getItem("ich");if(s&&(FAMILIE.indexOf(s)>=0||s==="Gast")){me=s;$("gate").hidden=true}}catch(e){}
 FAMILIE.forEach(function(n){var b=el("button",n);b.onclick=function(){setMe(n)};$("torwahl").appendChild(b)});
 (function(){var g=el("button","Gast","leise");g.onclick=function(){setMe("Gast")};$("gastzeile").appendChild(g)})();
@@ -260,7 +281,7 @@ RAETSEL.Jarno.fragen=[
 {q:"Naruto: Welches Kekkei Genkai nutzt Haku, das Wind- und Wasserchakra kombiniert?",typ:"text",richtig:["hyoton","hyouton","hyton","eis","eiselement"]},
 {q:"Pokémon: Wie viele verschiedene Entwicklungen hat Evoli?",typ:"text",richtig:["8","acht"]}];
 var offen=false,geloest={};
-function renderT(){var box=$("raetsel");box.textContent="";$("buch").hidden=!(offen||me==="Luan");$("tresorbox").classList.toggle("auf",offen);
+function renderT(){var box=$("raetsel");box.textContent="";$("buch").hidden=!offen;$("tresorbox").classList.toggle("auf",offen);
 $("tstatus").textContent=offen?"Der Tresor ist offen!":$("tstatus").textContent;
 if(!me)return;$("codein").disabled=me==="Gast";$("codebtn").disabled=me==="Gast";var r=RAETSEL[me];
 if(!r){box.appendChild(el("p",me==="Gast"?"Als Gast kannst du sehen, dass es für jeden aus der Familie ein eigenes Rätsel gibt. Lösen können es nur die Familienmitglieder.":"Du hast kein Rätsel, denn du hast die Seite gebaut. Schau zu, wie die anderen rätseln.","hinweis"));renderB();return}
@@ -277,7 +298,7 @@ bt.onclick=function(){var fehl=[];r.fragen.forEach(function(f,n){if(f.richtig.in
 if(!fehl.length){geloest[me]=true;renderT()}
 else m.textContent=fehl.length===r.fragen.length?"Hier stimmt noch nichts. Versuch es noch einmal.":"Nicht alles stimmt. Schau dir noch einmal Frage "+fehl.join(", ")+" an."};
 b.appendChild(bt);b.appendChild(m);box.appendChild(b);renderB()}
-function pruefeCode(){if($("codein").value.trim()===CODE){offen=true;renderT()}else $("tstatus").textContent="Das ist nicht der richtige Code."}
+async function pruefeCode(){if(!me||me==="Gast")return; if(await window.checkSiteCode($("codein").value.trim())){offen=true;renderT();if(window.tresorAuf)tresorAuf()}else $("tstatus").textContent="Code falsch oder zu viele Versuche."}
 $("codebtn").onclick=pruefeCode;$("codein").addEventListener("keydown",function(e){if(e.key==="Enter")pruefeCode()});
 function verkleinern(file,cb){var r=new FileReader();r.onerror=function(){cb("")};r.onload=function(){var im=new Image();im.onerror=function(){cb("")};im.onload=function(){var out="";[[1000,.72],[900,.6],[760,.5],[600,.45]].some(function(s){var k=Math.min(1,s[0]/Math.max(im.width,im.height));var c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext("2d").drawImage(im,0,0,c.width,c.height);out=c.toDataURL("image/jpeg",s[1]);return out.length<190000});cb(out.length<190000?out:"")};im.src=r.result};r.readAsDataURL(file)}
 function renderEdit(d,titel){var box=$("bedit");box.textContent="";if(me!=="Luan"||!canWrite)return;
@@ -295,12 +316,12 @@ var fertig=function(){ref().set(data).then(ok).catch(bad)};
 if(fi.files[0])verkleinern(fi.files[0],function(url){if(!url){st.textContent="Das Foto konnte nicht verarbeitet werden.";return}data.foto=url;fertig()});else fertig()};
 rm.onclick=function(){ref().set({titel:ti.value.trim(),text:tx.value,foto:"",t:Date.now()}).then(ok).catch(bad)};
 z.appendChild(sp);z.appendChild(rm);w.appendChild(ti);w.appendChild(tx);w.appendChild(fi);w.appendChild(z);w.appendChild(st);box.appendChild(w)}
-function renderB(){var d=buchdaten["s"+bseite]||{},p=BUCH[bseite],titel=d.titel||p.titel,text=d.text||p.text,foto=d.foto||p.foto;
+function renderB(){return;var d=buchdaten["s"+bseite]||{},p=BUCH[bseite],titel=d.titel||p.titel,text=d.text||p.text,foto=d.foto||p.foto;
 $("btitel").textContent=titel;$("btext").textContent=text;
 var f=$("bfoto");f.textContent="";if(foto){var im=el("img");im.src=foto;im.alt=titel;f.appendChild(im)}else f.textContent="Foto folgt";
 $("bzahl").textContent="Seite "+(bseite+1)+" von "+BUCH.length;$("zurueck").disabled=bseite===0;$("weiter").disabled=bseite===BUCH.length-1;
 renderEdit(d,titel)}
-$("zurueck").onclick=function(){bseite--;renderB()};$("weiter").onclick=function(){bseite++;renderB()};
+
 renderT();renderG();
 
 /* Deko */
@@ -314,8 +335,165 @@ var G=[["#d94b4b","#e8c46a",44],["#2f7a4f","#d94b4b",36],["#4a8fe0","#e8c46a",50
 document.querySelector("#gate .geschenke").innerHTML=G.map(function(x){return '<svg class="geschenk" style="width:'+x[2]+'px" viewBox="0 0 40 40"><rect x="4" y="16" width="32" height="22" fill="'+x[0]+'"/><rect x="2" y="10" width="36" height="8" fill="'+x[0]+'" stroke="rgba(0,0,0,.18)"/><rect x="18" y="10" width="4" height="28" fill="'+x[1]+'"/><path d="M20 10C12 0 6 8 14 10ZM20 10C28 0 34 8 26 10Z" fill="'+x[1]+'"/></svg>'}).join("");
 var gate=$("gate");for(var k=0;k<16;k++){var st=document.createElement("span");st.textContent="✦";st.setAttribute("aria-hidden","true");st.className="glanz";st.style.cssText="left:"+Math.random()*96+"%;top:"+(8+Math.random()*78)+"%;font-size:"+(10+Math.random()*14)+"px;animation-delay:-"+Math.random()*4+"s";gate.appendChild(st)}})();
 
+/* Gemeinsame Daten */
+(async function(){try{
+if(!window.familien)return;
+db=await familien.use("db");if(!db){$("wstatus").textContent="Der Wunschzettel braucht eine Anmeldung, um gemeinsam zu funktionieren.";return}
+var u=await familien.use("user");var cw=u?await u.can("data.write"):null;dbWrite=cw!==false;canWrite=dbWrite&&me!=="Gast";
+if(!canWrite)$("wstatus").textContent="Du kannst die Wünsche lesen, aber nicht ändern.";
+db.collection("wishes").orderBy("t").onSnapshot(function(sn){wishes=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderW()},function(){});
+db.collection("geschenke").orderBy("t").onSnapshot(function(sn){gifts=sn.docs.map(function(d){var x=Object.assign({},d.data());x.id=d.id;return x});renderG()},function(){});
+db.collection("buch").onSnapshot(function(sn){buchdaten={};sn.docs.forEach(function(d){buchdaten[d.id]=Object.assign({},d.data())});renderB()},function(){});
+renderW();renderG();
+}catch(e){}})();
+</script>
+<script>
+(function(){
+var D=null,A=null,DATA={},L=[],lauf,steuer;
+function alle(c){L.forEach(function(l){var a=document.activeElement;if(c&&l.c.indexOf(c)<0)return;if(c&&a&&a.tagName==="INPUT"&&l.d.contains(a))return;l.d.textContent="";l.f(l.d)})}
+function live(p,c,f){var d=el("div");p.appendChild(d);L.push({c:c,d:d,f:f});f(d)}
+function darf(st){if(D&&canWrite&&me)return true;st.textContent="Speichern geht gerade nicht. Melde dich an und wähle deinen Namen.";return false}
+function add(p,t,x,c){var e=el(t,x,c);p.appendChild(e);return e}
+function knopf(p,t,fn,c){var b=add(p,"button",t,c);b.onclick=fn;return b}
+function arr(c){return (DATA[c]||[]).slice()}
+function kopf(id,t){var s=$(id);add(s,"h2",t);return s}
+function blob(u){var b=atob(u.split(",")[1]),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return new Blob([a],{type:"image/jpeg"})}
+function form(p,col,felder){var b=add(p,"div",null,"box"),z=add(b,"div",null,"zeile"),st,I={};
+felder.forEach(function(f){var l=add(z,"label",f[1],"feld"),t=f[2],i;
+if(Array.isArray(t)){i=add(l,"select");t.forEach(function(o){add(i,"option",o)})}else if(t==="area"){i=add(l,"textarea");i.rows=3}else{i=add(l,"input");if(t)i.type=t;if(t==="file")i.accept="image/*"}I[f[0]]=i});
+knopf(z,"Hinzufügen",async function(){if(!darf(st))return;var x={von:me,t:Date.now()},file;
+for(var k in I){if(I[k].type==="file")file=I[k].files[0];else{x[k]=I[k].value.trim();if(!x[k]){st.textContent="Bitte fülle alle Felder aus.";return}}}
+try{if(col==="fotos"&&!file){st.textContent="Wähle ein Foto aus.";return}
+if(file){if(!A){st.textContent="Fotos hochladen geht für dich gerade nicht.";return}st.textContent="Lade hoch …";var u=await new Promise(function(r){verkleinern(file,r)});x.foto=(await A.upload(blob(u))).id}
+await D.collection(col).add(x);for(var k in I)if(I[k].tagName!=="SELECT")I[k].value="";st.textContent="Gespeichert."}catch(e){st.textContent="Das hat nicht geklappt. Versuch es noch einmal."}});
+st=add(b,"p",null,"hinweis")}
+function liste(p,col,zeig,sort,auch){live(p,[col].concat(auch||[]),function(d){var a=arr(col).sort(sort||function(x,y){return y.t-x.t});
+if(!a.length)add(d,"p","Noch nichts da. Mach den Anfang.","leer");
+a.forEach(function(x){var b=el("div",null,"box");if(zeig(x,b)===false)return;d.appendChild(b);
+if(x.von===me||col==="einkauf"){var n=0;var k=knopf(b,"Löschen",function(){if(!D||!canWrite)return;if(!n++){k.textContent="Wirklich löschen?";return}D.collection(col).doc(x.id).delete();if(x.foto&&A)A.delete(x.foto).catch(function(){})},"leise")}})})}
+function bild(x,b){if(x.foto){var i=add(b,"img");i.src=window.siteAssetUrl(x.foto);i.alt=x.text}}
+function rang(d,t,o,kl){var b=add(d,"div",null,"box");add(b,"h3",t);var k=Object.keys(o).sort(function(x,y){return kl?o[x]-o[y]:o[y]-o[x]});add(b,"p",k.length?k.map(function(n,i){return (i+1)+". "+n+": "+o[n]}).join("\n"):"Noch keine Einträge.")}
 
-startCloud();
+var p=kopf("pinnwand","Pinnwand");form(p,"pin",[["text","Nachricht"]]);liste(p,"pin",function(x,b){add(b,"p",x.text);add(b,"p",x.von+", "+new Date(x.t).toLocaleDateString("de-DE"),"hinweis")});
+
+function naechst(x){var d=new Date(x.datum+"T00:00"),h=new Date();h.setHours(0,0,0,0);if(x.art==="Geburtstag"){d.setFullYear(h.getFullYear());if(d<h)d.setFullYear(h.getFullYear()+1)}return {d:d,n:Math.round((d-h)/864e5)}}
+p=kopf("kalender","Kalender");form(p,"termine",[["text","Was?"],["datum","Datum","date"],["art","Art",["Termin","Geburtstag","Turnier","Ferien"]]]);
+liste(p,"termine",function(x,b){var n=naechst(x);if(n.n<0)return false;add(b,"h3",x.text);add(b,"p",x.art+" am "+n.d.toLocaleDateString("de-DE")+(n.n?", noch "+n.n+(n.n===1?" Tag":" Tage"):", heute!"))},function(a,b){return naechst(a).d-naechst(b).d});
+
+p=kopf("fotos","Fotos");form(p,"fotos",[["album","Album"],["text","Beschreibung"],["foto","Foto","file"]]);
+var album="";live(p,["fotos"],function(d){var z=add(d,"div",null,"zeile");[""].concat(Array.from(new Set(arr("fotos").map(function(x){return x.album})))).forEach(function(a){knopf(z,a||"Alle Alben",function(){album=a;alle()},a===album?"":"leise")})});
+liste(p,"fotos",function(x,b){if(album&&x.album!==album)return false;bild(x,b);add(b,"p",x.text+" ("+x.album+")")});
+
+p=kopf("kueche","Küche");add(p,"h3","Einkaufsliste");form(p,"einkauf",[["text","Was fehlt?"]]);liste(p,"einkauf",function(x,b){add(b,"p",x.text+" (von "+x.von+")")});
+add(p,"h3","Essensplan");var TG=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];form(p,"essen",[["tag","Tag",TG],["text","Gericht"]]);liste(p,"essen",function(x,b){add(b,"p",x.tag+": "+x.text)},function(a,b){return TG.indexOf(a.tag)-TG.indexOf(b.tag)});
+add(p,"h3","Familienrezepte");form(p,"rezepte",[["text","Name"],["zutaten","Zutaten","area"],["anleitung","Zubereitung","area"],["foto","Foto (freiwillig)","file"]]);liste(p,"rezepte",function(x,b){add(b,"h3",x.text);bild(x,b);add(b,"p",x.zutaten);add(b,"p",x.anleitung)});
+
+p=kopf("turniere","Turniere");add(p,"h3","Siege");form(p,"siege",[["text","Spiel oder Sportart"],["sieger","Gewonnen hat",FAMILIE]]);
+live(p,["siege"],function(d){var o={};arr("siege").forEach(function(x){o[x.sieger]=(o[x.sieger]||0)+1});rang(d,"Meiste Siege",o)});
+liste(p,"siege",function(x,b){add(b,"p",x.sieger+" gewinnt: "+x.text)});
+add(p,"h3","Tippspiel");form(p,"matches",[["text","Spiel oder Rennen"]]);
+function tippe(p,ph,fn){var z=add(p,"div",null,"zeile"),i=add(z,"input");i.placeholder=ph;i.setAttribute("aria-label",ph);var st;knopf(z,"Speichern",function(){var v=i.value.trim();if(v&&darf(st)){i.blur();fn(v)}});st=add(p,"p",null,"hinweis")}
+live(p,["matches","tipps"],function(d){var o={};arr("matches").forEach(function(m){if(m.erg)arr("tipps").forEach(function(t){if(t.m===m.id&&norm(t.tipp)===norm(m.erg))o[t.von]=(o[t.von]||0)+1})});rang(d,"Tipp-Punkte",o)});
+liste(p,"matches",function(m,b){add(b,"h3",m.text);var t=arr("tipps").filter(function(x){return x.m===m.id});
+if(m.erg){add(b,"p","Ergebnis: "+m.erg+"\n"+t.map(function(x){return x.von+": "+x.tipp+(norm(x.tipp)===norm(m.erg)?" ✓":"")}).join("\n"));return}
+var mein=t.find(function(x){return x.von===me});add(b,"p",mein?"Dein Tipp: "+mein.tipp:"Du hast noch nicht getippt.");
+tippe(b,"Dein Tipp",function(v){D.doc("tipps/"+m.id+"_"+me).set({m:m.id,von:me,tipp:v})});
+if(m.von===me)tippe(b,"Endergebnis eintragen",function(v){D.doc("matches/"+m.id).update({erg:v})})},null,["tipps"]);
+
+p=kopf("zeitkapsel","Zeitkapsel");add(p,"p","Deine Nachricht wird auf der Seite erst in einem Jahr angezeigt.");form(p,"kapsel",[["text","Nachricht","area"]]);
+liste(p,"kapsel",function(x,b){var a=new Date(x.t);a.setFullYear(a.getFullYear()+1);add(b,"h3","Von "+x.von);add(b,"p",Date.now()>=a?x.text:"Verschlossen bis "+a.toLocaleDateString("de-DE"))});
+
+function punkte(g,n,kl){if(!D||!canWrite)return;var a=arr("scores").find(function(s){return s.id===g+"_"+me});if(!a||(kl?n<a.p:n>a.p))D.doc("scores/"+g+"_"+me).set({g:g,von:me,p:n})}
+p=kopf("spiele","Spiele");
+var mb=add(p,"div",null,"box");add(mb,"h3","Memory");var minfo,feld;knopf(mb,"Neues Spiel",function(){var f=arr("fotos").slice(-8),foto=f.length===8,m=foto?f.map(function(x){return x.foto}):["🎸","⚽","🎳","🍕","🐶","🚗","🎮","🌻"],offen=[],zuege=0,paare=0;feld.textContent="";minfo.textContent="";
+m.concat(m).sort(function(){return Math.random()-.5}).forEach(function(w){var k=knopf(feld,"?",function(){if(offen.length>1||k.disabled)return;k.textContent="";if(foto){var i=add(k,"img");i.src=window.siteAssetUrl(w);i.alt="Foto"}else k.textContent=w;k.disabled=true;offen.push({k:k,w:w});if(offen.length<2)return;zuege++;minfo.textContent="Züge: "+zuege;
+if(offen[0].w===offen[1].w){offen=[];if(++paare===8){minfo.textContent="Geschafft in "+zuege+" Zügen!";punkte("memory",zuege,true)}}else setTimeout(function(){offen.forEach(function(o){o.k.textContent="?";o.k.disabled=false});offen=[]},800)})})});
+minfo=add(mb,"p",null,"hinweis");feld=add(mb,"div",null,"memo");
+var sb=add(p,"div",null,"box");add(sb,"h3","Snake");var sinfo,cv;knopf(sb,"Start",function(){clearInterval(lauf);var c=cv.getContext("2d"),s=[[7,7]],d=[1,0],nd=d,f=[11,7],n=0;steuer=function(x,y){if(x!==-d[0]||y!==-d[1])nd=[x,y]};
+lauf=setInterval(function(){d=nd;var k=[s[0][0]+d[0],s[0][1]+d[1]],auf=function(q){return q[0]===k[0]&&q[1]===k[1]};if(k[0]<0||k[1]<0||k[0]>14||k[1]>14||s.some(auf)){clearInterval(lauf);sinfo.textContent="Vorbei! Punkte: "+n;punkte("snake",n);return}
+s.unshift(k);if(auf(f)){n++;do{f=[Math.random()*15|0,Math.random()*15|0]}while(s.some(function(q){return q[0]===f[0]&&q[1]===f[1]}))}else s.pop();
+c.clearRect(0,0,300,300);c.fillStyle="#d94b4b";c.fillRect(f[0]*20,f[1]*20,19,19);c.fillStyle="#3fa66b";s.forEach(function(q){c.fillRect(q[0]*20,q[1]*20,19,19)});sinfo.textContent="Punkte: "+n},170)});
+sinfo=add(sb,"p",null,"hinweis");cv=add(sb,"canvas");cv.width=cv.height=300;var pf=add(sb,"div",null,"zeile");
+var R={ArrowLeft:["◀",-1,0],ArrowUp:["▲",0,-1],ArrowDown:["▼",0,1],ArrowRight:["▶",1,0]};Object.keys(R).forEach(function(k){knopf(pf,R[k][0],function(){if(steuer)steuer(R[k][1],R[k][2])})});
+addEventListener("keydown",function(e){if(R[e.key]&&steuer&&location.hash==="#spiele"){e.preventDefault();steuer(R[e.key][1],R[e.key][2])}});
+live(p,["scores"],function(d){var M={},S={},Q={};arr("scores").forEach(function(x){if(x.g==="memory")M[x.von]=x.p;else if(x.g==="snake")S[x.von]=x.p;else Q[x.von]=(Q[x.von]||0)+1});rang(d,"Memory (wenigste Züge)",M,true);rang(d,"Snake",S);rang(d,"Familienquiz",Q)});
+add(p,"h3","Wer kennt wen am besten?");form(p,"fragen",[["text","Frage über dich"],["loesung","Richtige Antwort"]]);
+liste(p,"fragen",function(x,b){add(b,"h3",x.von+" fragt: "+x.text);var id="quiz_"+me+"_"+x.id;if(x.von===me)add(b,"p","Antwort: "+x.loesung,"hinweis");else if(arr("scores").some(function(s){return s.id===id}))add(b,"p","Richtig beantwortet ✓");else{var m;tippe(b,"Deine Antwort",function(v){if(norm(v)===norm(x.loesung))D.doc("scores/"+id).set({g:"quiz",von:me,p:1});else m.textContent="Leider falsch."});m=add(b,"p",null,"hinweis")}},null,["scores"]);
+
+function zeit(){var m=new Date().getMonth(),h=location.hash.slice(1),f=/^(weihnachten|wunschzettel|geschenke|tresor)$/.test(h)?"":m>=2&&m<=4?"#f2a7c3":m>=5&&m<=7?"#f2c230":m>=8&&m<=10?"#d9772b":"",r=document.documentElement.style;if(f)r.setProperty("--flocke",f);else r.removeProperty("--flocke")}
+addEventListener("hashchange",function(){zeit();if(location.hash!=="#spiele")clearInterval(lauf)});zeit();
+["torwahl","gastzeile","wechsel"].forEach(function(i){$(i).addEventListener("click",function(){alle()})});
+(async function(){if(!window.familien)return;D=await familien.use("db");A=await familien.use("assets");if(!D)return;
+["pin","termine","fotos","einkauf","essen","rezepte","siege","matches","tipps","kapsel","scores","fragen"].forEach(function(c){D.collection(c).onSnapshot(function(sn){DATA[c]=sn.docs.map(function(d){return Object.assign({},d.data(),{id:d.id})});alle(c)},function(){})})})();
+})();
+</script>
+<script>
+(function(){
+var K=["Die 2000er","Sport","Geschichte","Wortsalat","Allgemeinwissen"];
+var Q=[];
+var F=["A","G","L"],FARB=["#d94b4b","#2f7a4f","#4a8fe0","#b8860b","#8e5bd0","#c2571a"],host=$("show"),D=null,chef=false,uid="",geladen=false,letzt="",timer,kette=Promise.resolve(),S=neu();
+function neu(){return {nr:Date.now(),namen:[],pkt:[0,0,0],weg:{},dd:Math.random()*25|0,dran:0,phase:"rad",fin:{},spin:null,f:null,fz:false,fl:false}}
+function add(p,t,x,c){var e=el(t,x,c);p.appendChild(e);return e}
+function kn(p,t,f,c){var b=add(p,"button",t,c);b.onclick=f;return b}
+function paar(i){return S.namen.slice(2*i,2*i+2).join(" & ")}
+function tun(){if(!chef)return;var x=JSON.parse(JSON.stringify(S));if(x.f&&x.f.frei){x.f.frage=Q[x.f.c][x.f.r][0];if(x.f.fertig)x.f.loesung=Q[x.f.c][x.f.r][1]}if(x.fl)x.finalAnswer=window.siteFinalAnswer;kette=kette.then(function(){return D.doc("show/stand").set(x)}).catch(function(){alarm("Speichern fehlgeschlagen.")});zeig()}
+function alarm(t){add(host.querySelector(".frage .box")||host,"p",t,"hinweis")}
+function bitte(x){x.nr=S.nr;x.t=Date.now();D.doc("zug/"+uid).set(x).catch(function(){alarm("Du darfst noch nicht mitmachen. Dafür brauchst du einen Familienzugang.")})}
+var war=false,boss=false,zu="";function kennung(){return S.f?S.f.c*5+S.f.r+":"+S.f.frei:""}function zeig(){clearTimeout(timer);host.textContent="";boss=chef&&me==="Luan";if(!!S.offen!==war){war=offen=!!S.offen;$("tstatus").textContent="";renderT()}$("buch").hidden=!offen;
+if(!geladen){add(host,"p","Die Show verbindet sich. Dafür musst du mit dem Familienkonto angemeldet sein.","hinweis");return}
+({rad:rad,tafel:tafel,finale:finale,ende:ende})[S.phase]();
+if(boss&&(S.offen||S.namen.length)){var n=0,b=kn(host,"Show neu starten",function(){if(!n++){b.textContent="Wirklich neu starten?";return}zugs.forEach(function(d){D.doc("zug/"+d.id).delete()});offen=false;S=neu();tun();renderT()},"leise")}}
+function rad(){var rest=FAMILIE.filter(function(n){return n!=="Luan"&&S.namen.indexOf(n)<0});
+[0,1,2].forEach(function(i){if(S.namen[2*i])add(host,"h3","Team "+(i+1)+": "+paar(i))});
+if(!rest.length){add(host,"p","Setzt euch jetzt in euren Teams zusammen.");if(boss)kn(host,"Quiz starten",function(){S.phase="tafel";S.dran=Math.random()*3|0;S.nr++;tun()});return}
+var g=360/rest.length,w=add(host,"div",null,"radw");add(w,"b","▼");var r=add(w,"div",null,"rad");
+r.style.background="conic-gradient("+rest.map(function(n,i){return FARB[i]+" "+i*g+"deg "+(i+1)*g+"deg"}).join()+")";
+rest.forEach(function(n,i){add(r,"span",n).style.transform="rotate("+(i+.5)*g+"deg) translateY(-95px)"});
+if(S.spin!=null){r.offsetWidth;r.style.transform="rotate("+(2160-(S.spin+.5)*g)+"deg)";if(chef){var k=S.spin;timer=setTimeout(function(){S.namen.push(rest[k]);S.spin=null;tun()},4800)}}
+else if(boss)kn(host,"Rad drehen",function(){S.spin=Math.random()*rest.length|0;tun()});
+else add(host,"p","Gleich wird gedreht.","hinweis")}
+function oeffne(c,r){var id=c*5+r;if(S.phase!=="tafel"||S.f||S.weg[id]||!Q[c]||!Q[c][r])return;var dd=id===S.dd;S.f={c:c,r:r,dd:dd,frei:false,am:dd?S.dran:-1,raus:{},wert:(r+1)*100,fertig:false,falsch:false};S.nr++;tun()}
+function buzz(i){var f=S.f;if(!chef||!f||!f.frei||f.fertig||f.am>=0||f.raus[i]||!(i>=0&&i<3))return;f.am=i;tun()}
+function urteil(ok){var f=S.f;if(f.am<0)return;if(ok){S.pkt[f.am]+=f.wert;S.dran=f.am;f.fertig=true}else{S.pkt[f.am]-=f.wert;f.raus[f.am]=1;f.am=-1;f.falsch=true;if(f.dd||Object.keys(f.raus).length===3)f.fertig=true}S.nr++;tun()}
+function tafel(){var z=add(host,"div",null,"zeile");[0,1,2].forEach(function(i){var b=add(z,"div",null,"box"+(i===S.dran?" dran":""));add(b,"p","Team "+(i+1)+": "+paar(i));add(b,"h3",S.pkt[i]+" Punkte");if(boss)[-100,100].forEach(function(d){kn(b,d>0?"+100":"−100",function(){S.pkt[i]+=d;tun()},"leise")})});
+add(host,"p","Team "+(S.dran+1)+" wählt ein Feld.");var t=add(add(host,"div",null,"quer"),"div",null,"tafel");K.forEach(function(k){add(t,"b",k)});
+for(let r=0;r<5;r++)for(let c=0;c<5;c++)kn(t,String((r+1)*100),function(){if(boss)oeffne(c,r);else bitte({art:"feld",c:c,r:r})}).disabled=!!S.weg[c*5+r];
+if(boss)kn(host,"Zur Finalfrage",function(){S.phase="finale";S.f=null;tun()},"leise");
+var d=add(host,"details",null,"box");add(d,"summary","So wird gespielt");add(d,"p","Ein Feld antippen und warten, bis der Quizmaster die Frage freischaltet.\nDann zählt, wer zuerst buzzert.\nRichtig: Punkte dazu. Falsch: Punkte weg, die anderen dürfen.\nDaily Double: Nur das wählende Team antwortet und nennt vorher seinen Einsatz.\nFinalfrage: Eine Schätzfrage, jedes Team setzt heimlich Punkte.").style.whiteSpace="pre-line";
+if(S.f){if(boss||zu!==kennung())frage();else kn(host,"Offene Frage wieder ansehen",function(){zu="";zeig()})}}
+function frage(){var f=S.f,q=boss?Q[f.c][f.r]:[f.frage||"",f.loesung||""],b=add(add(host,"div",null,"frage"),"div",null,"box");add(b,"h3",K[f.c]+" für "+(f.r+1)*100);
+if(boss)add(b,"p","Nur für dich: "+q[0]+" Lösung: "+q[1],"hinweis");
+if(f.dd)add(b,"h3","Daily Double für Team "+(S.dran+1)+"!"+(f.frei?" Einsatz: "+f.wert:""));
+if(f.c===3&&f.frei)add(b,"p","Welches Wort ist das? Der erste Buchstabe stimmt.","hinweis");
+add(b,"p",f.frei?q[0]:"Warte, bis der Quizmaster die Frage freischaltet.","gross");
+if(f.fertig)add(b,"p","Lösung: "+q[1],"gross");
+else if(f.frei&&f.am>=0)add(b,"h3","Team "+(f.am+1)+" ist dran!");
+else if(f.falsch)add(b,"h3","Falsch! Die anderen dürfen buzzern.");
+if(!boss){var i=S.namen.indexOf(me),t=i<0?-1:i>>1;if(f.frei&&!f.fertig&&f.am<0&&t>=0&&!f.raus[t])kn(b,"BUZZERN",function(){bitte({art:"buzz",team:t})}).style.cssText="font-size:2rem;padding:1.5rem 3rem";kn(add(b,"div",null,"zeile"),"← Zurück zur Tafel",function(){zu=kennung();zeig()},"leise");return}
+var z=add(b,"div",null,"zeile");
+if(!f.frei){var ein;if(f.dd){ein=add(z,"input");ein.type="number";ein.value=f.wert;ein.setAttribute("aria-label","Einsatz")}
+kn(z,"Frage freischalten",function(){if(f.dd)f.wert=Math.max(0,Math.min(+ein.value||0,Math.max(500,S.pkt[S.dran])));f.frei=true;S.nr++;tun()});
+kn(z,"Abbrechen",function(){S.f=null;S.nr++;tun()},"leise");return}
+if(!f.fertig){F.forEach(function(k,i){kn(z,"Team "+(i+1)+" ("+k+")",function(){buzz(i)},"leise")});var u=add(b,"div",null,"zeile");kn(u,"Richtig",function(){urteil(true)});kn(u,"Falsch",function(){urteil(false)});kn(u,"Lösung zeigen",function(){f.fertig=true;tun()},"leise")}
+kn(b,"Zurück zur Tafel",function(){if(f.fertig)S.weg[f.c*5+f.r]=1;S.f=null;S.nr++;tun()},"leise")}
+function finale(){add(host,"h3","Finalfrage: Schätzen");add(host,"p","Schreibt zuerst euren Einsatz auf, höchstens euren Punktestand, und nach der Frage eure Schätzung. Wer am nächsten liegt, gewinnt seinen Einsatz, die anderen verlieren ihn.");
+add(host,"p",S.fz?"Schätzt: Wie viele Stufen führen im Kölner Dom hinauf zur Aussichtsplattform im Südturm?":"Der Quizmaster schaltet die Frage gleich frei.","gross");if(S.fl)add(host,"p","Lösung: "+(S.finalAnswer||window.siteFinalAnswer)+" Stufen","gross");
+if(boss){if(!S.fz)kn(host,"Frage freischalten",function(){S.fz=true;tun()});else if(!S.fl)kn(host,"Lösung zeigen",function(){S.fl=true;tun()},"leise")}
+[0,1,2].forEach(function(i){var b=add(host,"div",null,"box");add(b,"p","Team "+(i+1)+": "+paar(i)+", "+S.pkt[i]+" Punkte");if(!boss||S.fin[i])return;var z=add(b,"div",null,"zeile"),ein=add(z,"input");ein.type="number";ein.placeholder="Einsatz";ein.setAttribute("aria-label","Einsatz");
+[["Am nächsten dran",1],["Weiter weg",-1]].forEach(function(v){kn(z,v[0],function(){S.pkt[i]+=v[1]*Math.max(0,Math.min(+ein.value||0,S.pkt[i]));S.fin[i]=1;tun()})})});
+if(boss)kn(host,"Siegerehrung",function(){S.phase="ende";tun()})}
+function ende(){var max=Math.max.apply(null,S.pkt);add(host,"h2","🏆 Siegerehrung");[0,1,2].sort(function(a,b){return S.pkt[b]-S.pkt[a]}).forEach(function(i){add(host,S.pkt[i]===max?"h2":"p",(S.pkt[i]===max?"🎉 ":"")+"Team "+(i+1)+" ("+paar(i)+"): "+S.pkt[i]+" Punkte")})}
+addEventListener("keydown",function(e){var i=F.indexOf(e.key.toUpperCase());if(i>=0&&location.hash==="#tresor"&&e.target.tagName!=="INPUT"&&me==="Luan")buzz(i)});
+["torwahl","gastzeile","wechsel"].forEach(function(i){$(i).addEventListener("click",zeig)});
+var zugs=[];window.tresorAuf=function(){if(!chef){if(D)bitte({art:"code"});zeig()}else if(geladen){S.offen=true;tun()}};
+function pruefe(){if(!chef||!geladen)return;zugs.map(function(d){return d.data()}).sort(function(a,b){return a.t-b.t}).forEach(function(x){if(x.art==="code"){if(!S.offen){S.offen=true;tun()}}else if(x.nr!==S.nr)return;else if(x.art==="feld")oeffne(x.c,x.r);else if(x.art==="buzz")buzz(x.team)})}
+zeig();
+(async function(){if(!window.familien)return;var db=await familien.use("db"),u=await familien.use("user");if(!db||!u)return;D=db;chef=await u.isOwner();uid=await u.id();if(chef)Q=await window.loadSiteQuiz();
+D.doc("show/stand").onSnapshot(function(sn){var j=sn.exists?JSON.stringify(sn.data()):"";
+if(chef){if(geladen||(!j&&sn.metadata.fromCache))return}else{if(geladen&&j===letzt)return;letzt=j}
+geladen=true;S=j?JSON.parse(j):neu();if(chef&&offen&&!S.offen){S.offen=true;tun()}else zeig();pruefe()},function(){});
+D.collection("zug").onSnapshot(function(sn){zugs=sn.docs;pruefe()},function(){})})();
+})();
 </script>
 </body>
 </html>
