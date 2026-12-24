@@ -19,20 +19,29 @@ const cloudReady=(async()=>{
       const {error}=await cloudClient.auth.signInWithOtp({email:panel.querySelector("input").value.trim(),options:{shouldCreateUser:false,emailRedirectTo:location.origin+location.pathname}});
       status.textContent=error?"Anmeldung fehlgeschlagen. Prüfe deine Einladung.":"Bitte öffne den Link in deiner E-Mail.";
     };
-    let resolveReady, activated=false;
+    let resolveReady, activated=false, activationPending=false;
     const ready=new Promise(r=>resolveReady=r);
     async function activate(session){
-      if(!session||activated)return;
+      if(!session||activated||activationPending)return;
+      activationPending=true;
+      try {
       const {data:allowed,error}=await cloudClient.rpc("is_invited_family");
       if(error||!allowed){await cloudClient.auth.signOut();status.textContent="Dieses Konto ist nicht eingeladen.";return}
       cloudUser=session.user;
       const a=await cloudClient.rpc("is_site_admin");cloudAdmin=!a.error&&a.data===true;
       if(cloudAdmin){const q=await cloudClient.from("site_quiz").select("id,questions").in("id",[1,2]);if(q.error)throw q.error;quizCache=q.data.find(x=>x.id===1).questions;window.siteFinalAnswer=q.data.find(x=>x.id===2).questions}
       activated=true;panel.remove();
-      const out=document.createElement("button");out.textContent="Abmelden";out.className="leise";
-      out.onclick=async()=>{await cloudClient.auth.signOut();localStorage.removeItem("ich");location.href=location.pathname};
-      document.querySelector("footer").appendChild(out);
+      const hint=document.getElementById("konto-hinweis");
+      if(hint)hint.textContent="Angemeldet als "+session.user.email;
+      const luan=[...document.querySelectorAll("#torwahl button")].find(b=>b.textContent==="Luan");
+      if(luan&&!cloudAdmin){luan.disabled=true;luan.title="Nur für den Quizmaster"}
+      if(!document.getElementById("cloud-logout")){
+        const out=document.createElement("button");out.id="cloud-logout";out.textContent="Abmelden";out.className="leise";
+        out.onclick=async()=>{out.disabled=true;await cloudClient.auth.signOut();localStorage.removeItem("ich");location.replace(location.pathname)};
+        document.querySelector("footer").appendChild(out);
+      }
       resolveReady();
+      } finally { activationPending=false; }
     }
     cloudClient.auth.onAuthStateChange((event,session)=>{setTimeout(()=>activate(session).catch(()=>{status.textContent="Verbindung fehlgeschlagen."}),0)});
     const {data,error}=await cloudClient.auth.getSession();

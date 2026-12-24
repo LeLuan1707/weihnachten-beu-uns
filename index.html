@@ -91,7 +91,7 @@ label.feld{display:flex;flex-direction:column;flex:1 1 160px;color:var(--soft);f
 </style>
 </head>
 <body>
-<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitel"><div class="lichter" data-lichter aria-hidden="true"></div><div><div class="kerze" aria-hidden="true"></div><h1 id="gtitel">L´s Web</h1><p>Wer bist du? Tippe auf deinen Namen.</p><div id="torwahl"></div><div id="gastzeile" style="margin-top:1rem"></div></div><div class="geschenke" aria-hidden="true"></div></div>
+<div id="gate" role="dialog" aria-modal="true" aria-labelledby="gtitel"><div class="lichter" data-lichter aria-hidden="true"></div><div><div class="kerze" aria-hidden="true"></div><h1 id="gtitel">Wer bist du?</h1><p>Wähle deinen Namen, um die Website zu öffnen.</p><p id="konto-hinweis" class="hinweis"></p><div id="torwahl"></div><div id="gastzeile" style="margin-top:1rem"></div></div><div class="geschenke" aria-hidden="true"></div></div>
 <div id="schnee" aria-hidden="true"></div>
 <nav aria-label="Bereiche">
 <a href="#start">Start</a><a href="#weihnachten">Weihnachten 2026</a><a href="#spiele">Spiele</a><a href="#fotos">Fotos</a><a href="#kalender">Kalender</a><a href="#pinnwand">Pinnwand</a><a href="#kueche">Küche</a><a href="#turniere">Turniere</a><a href="#zeitkapsel">Zeitkapsel</a>
@@ -211,11 +211,11 @@ box.appendChild(b)})}
 function setMe(n){me=n;canWrite=dbWrite&&n!=="Gast";
 if(n==="Gast"){$("wstatus").textContent="Als Gast kannst du nur ansehen, aber nichts ändern.";$("gstatus").textContent=$("wstatus").textContent}
 else if($("wstatus").textContent.indexOf("Gast")>=0){$("wstatus").textContent="";$("gstatus").textContent=""}
-$("codein").value="";$("tstatus").textContent="";try{localStorage.setItem("ich",n)}catch(e){}$("gate").hidden=true;renderW();renderT();renderG()}
-try{var s=localStorage.getItem("ich");if(s&&(FAMILIE.indexOf(s)>=0||s==="Gast")){me=s;$("gate").hidden=true}}catch(e){}
+$("codein").value="";$("tstatus").textContent="";$("gate").hidden=true;renderW();renderT();renderG()}
+try{localStorage.removeItem("ich")}catch(e){}
 FAMILIE.forEach(function(n){var b=el("button",n);b.onclick=function(){setMe(n)};$("torwahl").appendChild(b)});
 (function(){var g=el("button","Gast","leise");g.onclick=function(){setMe("Gast")};$("gastzeile").appendChild(g)})();
-$("wechsel").onclick=function(){me="";try{localStorage.removeItem("ich")}catch(e){}$("gate").hidden=false;renderW();renderT();renderG()};
+$("wechsel").onclick=function(){me="";canWrite=false;$("codein").value="";$("tstatus").textContent="";$("gate").hidden=false;renderW();renderT();renderG()};
 
 function fehler(){$("wstatus").textContent="Das hat nicht geklappt. Versuch es noch einmal."}
 function renderW(){var box=$("wlisten");box.textContent="";
